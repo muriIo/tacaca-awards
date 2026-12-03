@@ -1,0 +1,29 @@
+# Tacacá Awards 2026
+
+Formulário de votação da premiação do grupo. React + Vite + TypeScript; votos vão para o Google Sheets.
+
+## Rodar
+
+```bash
+npm install
+cp .env.example .env.local   # coloque a URL do Apps Script (veja SHEETS.md)
+npm run dev
+```
+
+- `npm test`: testes (contagem regressiva, prazo, formato do envio)
+- `npm run build`: build de produção em `dist/`
+- `npm run images`: regenera as fotos WebP a partir de `people-awards/`
+- `node scripts/make-og.mjs`: regenera `public/og.png` e o ícone
+
+## Onde mudar as coisas
+
+- Perguntas, indicados e "Bastidores" (curiosidades, quantas quiser por categoria): `src/data.ts`. Se mudar o título de uma categoria, mude também em `apps-script/Code.gs`.
+- Data/hora da premiação e do fechamento: `src/time.ts` e `apps-script/Code.gs` (`DEADLINE`).
+- Visual: `src/styles.css`.
+
+## Deploy (Vercel)
+
+Framework "Vite". Variáveis de ambiente:
+
+- `VITE_SHEETS_URL`: URL do App da Web do Apps Script (obrigatória)
+- `VITE_SITE_URL`: opcional, ex. `https://seudominio.com`, para a prévia de link do WhatsApp. Sem ela usa o domínio de produção do Vercel.
