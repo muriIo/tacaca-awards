@@ -1,4 +1,5 @@
 import { QUESTIONS, photoOf, type Answers } from '../data';
+import { Countdown } from './Countdown';
 import { ArrowRight, Check, Ornament, Star } from './icons';
 
 interface Props {
@@ -32,6 +33,8 @@ export function Home({ answers, onOpen, onSubmit }: Props) {
           anônimo.
         </p>
       </header>
+
+      <Countdown compact note="A votação fecha no mesmo horário: 20/12, às 14h." />
 
       <section className="progress" aria-label="Progresso da votação">
         <div className="progress-row">
