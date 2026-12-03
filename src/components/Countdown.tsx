@@ -61,7 +61,7 @@ interface Props {
 export function Countdown({ compact = false, note }: Props) {
   return (
     <div className={compact ? 'count-box count-box--compact' : 'count-box'}>
-      <span className="eyebrow eyebrow--sm">Contagem para a noite da premiação</span>
+      <span className="eyebrow eyebrow--sm">Contagem para a premiação</span>
       <Timer />
       {note && <span className="count-note">{note}</span>}
     </div>
