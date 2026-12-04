@@ -1,9 +1,9 @@
 import { useEffect, useState } from 'react';
-import { countdown } from '../time';
+import { EVENT_MS, countdown } from '../time';
 
 const pad = (n: number) => String(n).padStart(2, '0');
 
-function Timer() {
+function Timer({ target, label }: { target: number; label: string }) {
   const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
     // Alinha o tique à virada do segundo para o contador não "pular".
@@ -18,7 +18,7 @@ function Timer() {
     };
   }, []);
 
-  const c = countdown(now);
+  const c = countdown(now, target);
   const units = [
     { value: c.months, label: 'Meses' },
     { value: c.days, label: 'Dias' },
@@ -31,7 +31,7 @@ function Timer() {
     <div
       className="count"
       role="timer"
-      aria-label={`Faltam ${c.months} meses, ${c.days} dias, ${c.hours} horas e ${c.minutes} minutos para a premiação`}
+      aria-label={`Faltam ${c.months} meses, ${c.days} dias, ${c.hours} horas e ${c.minutes} minutos ${label}`}
     >
       {units.map((u, i) => (
         <div className="count-cell" key={u.label}>
@@ -56,13 +56,17 @@ interface Props {
   compact?: boolean;
   /** Linha extra embaixo do contador. */
   note?: string;
+  /** Até quando contar (padrão: a premiação). */
+  target?: number;
+  /** Complemento de "Contagem…" e do texto para leitores de tela. */
+  label?: string;
 }
 
-export function Countdown({ compact = false, note }: Props) {
+export function Countdown({ compact = false, note, target = EVENT_MS, label = 'para a premiação' }: Props) {
   return (
     <div className={compact ? 'count-box count-box--compact' : 'count-box'}>
-      <span className="eyebrow eyebrow--sm">Contagem para a premiação</span>
-      <Timer />
+      <span className="eyebrow eyebrow--sm">Contagem {label}</span>
+      <Timer target={target} label={label} />
       {note && <span className="count-note">{note}</span>}
     </div>
   );

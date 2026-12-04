@@ -1,8 +1,11 @@
 /** Fuso de Brasília (UTC−3, sem horário de verão). */
 const BRT_OFFSET_MS = -3 * 60 * 60 * 1000;
 
-/** Premiação e fechamento da votação: 20/12/2026 às 14h (Brasília) = 17h UTC. */
-export const DEADLINE_MS = Date.UTC(2026, 11, 20, 17, 0, 0);
+/** Premiação: 20/12/2026 às 14h (Brasília) = 17h UTC. Alvo da contagem regressiva. */
+export const EVENT_MS = Date.UTC(2026, 11, 20, 17, 0, 0);
+
+/** Fechamento da votação: 16/12/2026 às 20h (Brasília) = 23h UTC. */
+export const DEADLINE_MS = Date.UTC(2026, 11, 16, 23, 0, 0);
 
 export const isClosed = (nowMs: number) => nowMs >= DEADLINE_MS;
 
@@ -18,7 +21,7 @@ export interface CountdownParts {
  * Tempo restante até a premiação, em meses de calendário (no fuso de Brasília)
  * mais dias, horas, minutos e segundos. Tudo zero quando já passou.
  */
-export function countdown(nowMs: number, targetMs: number = DEADLINE_MS): CountdownParts {
+export function countdown(nowMs: number, targetMs: number = EVENT_MS): CountdownParts {
   if (nowMs >= targetMs) return { months: 0, days: 0, hours: 0, minutes: 0, seconds: 0 };
 
   // Trabalha no "relógio de parede" de Brasília para que os meses virem no dia certo.

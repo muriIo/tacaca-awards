@@ -42,6 +42,6 @@ Edite o código, depois **Implantar → Gerenciar implantações → ✏️ edit
 
 ## Regras que o script aplica
 
-- Recusa votos a partir de **20/12/2026 às 14h (Brasília)**.
+- Recusa votos a partir de **16/12/2026 às 20h (Brasília)**.
 - Só aceita cédulas completas (15 categorias) com nomes da lista.
 - Não há limite de votos por pessoa (decisão do grupo).

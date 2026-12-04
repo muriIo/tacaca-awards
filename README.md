@@ -18,7 +18,7 @@ npm run dev
 ## Onde mudar as coisas
 
 - Perguntas, indicados e "Bastidores" (curiosidades, quantas quiser por categoria): `src/data.ts`. Se mudar o título de uma categoria, mude também em `apps-script/Code.gs`.
-- Data/hora da premiação e do fechamento: `src/time.ts` e `apps-script/Code.gs` (`DEADLINE`).
+- Data/hora da premiação (`EVENT_MS`) e do fechamento da votação (`DEADLINE_MS`): `src/time.ts`. O fechamento também está em `apps-script/Code.gs` (`DEADLINE`).
 - Visual: `src/styles.css`.
 
 ## Deploy (Vercel)

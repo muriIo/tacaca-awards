@@ -1,4 +1,5 @@
 import { QUESTIONS, photoOf, type Answers } from '../data';
+import { DEADLINE_MS } from '../time';
 import { Countdown } from './Countdown';
 import { ArrowRight, Check, Ornament, Star } from './icons';
 
@@ -34,7 +35,12 @@ export function Home({ answers, onOpen, onSubmit }: Props) {
         </p>
       </header>
 
-      <Countdown compact note="A votação fecha no mesmo horário: 20/12, às 14h." />
+      <Countdown
+        compact
+        target={DEADLINE_MS}
+        label="para o fim da votação"
+        note="A votação fecha em 16/12, às 20h. A premiação é em 20/12, às 14h."
+      />
 
       <section className="progress" aria-label="Progresso da votação">
         <div className="progress-row">

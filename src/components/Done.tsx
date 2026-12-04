@@ -1,5 +1,6 @@
 import { useMemo } from 'react';
 import { QUESTIONS } from '../data';
+import { DEADLINE_MS } from '../time';
 import { Countdown } from './Countdown';
 
 const CONFETTI_COLORS = ['#D4AF5A', '#F1DFA6', '#E2C06C', '#B8913A', '#FFF6D8'];
@@ -111,7 +112,11 @@ export function Done({ variant }: { variant: 'sent' | 'closed' }) {
             Os resultados serão divulgados no dia <strong>20/12/2026</strong>. Esperamos ansiosamente e
             contamos com sua presença!
           </p>
-          <Countdown />
+          {sent ? (
+            <Countdown target={DEADLINE_MS} label="para o fim da votação" />
+          ) : (
+            <Countdown />
+          )}
         </div>
       </main>
     </>

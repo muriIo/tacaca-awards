@@ -4,8 +4,8 @@
  * Passo a passo de instalação: SHEETS.md
  */
 
-// 20/12/2026 às 14h em Brasília (UTC−3) = 17h UTC.
-var DEADLINE = new Date(Date.UTC(2026, 11, 20, 17, 0, 0));
+// Fechamento da votação: 16/12/2026 às 20h em Brasília (UTC−3) = 23h UTC.
+var DEADLINE = new Date(Date.UTC(2026, 11, 16, 23, 0, 0));
 
 var CATEGORIES = [
   'O mais romântico do ano',

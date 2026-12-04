@@ -1,18 +1,22 @@
 import { describe, expect, it } from 'vitest';
-import { DEADLINE_MS, countdown, isClosed } from './time';
+import { DEADLINE_MS, EVENT_MS, countdown, isClosed } from './time';
 
 const brt = (y: number, m: number, d: number, h = 0, mi = 0, s = 0) =>
   Date.UTC(y, m - 1, d, h + 3, mi, s); // horário de Brasília -> UTC
 
 describe('prazo', () => {
-  it('é 20/12/2026 às 14h em Brasília', () => {
-    expect(new Date(DEADLINE_MS).toISOString()).toBe('2026-12-20T17:00:00.000Z');
+  it('a votação fecha 16/12/2026 às 20h em Brasília', () => {
+    expect(new Date(DEADLINE_MS).toISOString()).toBe('2026-12-16T23:00:00.000Z');
   });
 
-  it('fecha exatamente às 14h de Brasília, não antes', () => {
-    expect(isClosed(brt(2026, 12, 20, 13, 59, 59))).toBe(false);
-    expect(isClosed(brt(2026, 12, 20, 14, 0, 0))).toBe(true);
-    expect(isClosed(brt(2026, 12, 21))).toBe(true);
+  it('a premiação é 20/12/2026 às 14h em Brasília', () => {
+    expect(new Date(EVENT_MS).toISOString()).toBe('2026-12-20T17:00:00.000Z');
+  });
+
+  it('fecha exatamente às 20h de Brasília, não antes', () => {
+    expect(isClosed(brt(2026, 12, 16, 19, 59, 59))).toBe(false);
+    expect(isClosed(brt(2026, 12, 16, 20, 0, 0))).toBe(true);
+    expect(isClosed(brt(2026, 12, 17))).toBe(true);
   });
 });
 

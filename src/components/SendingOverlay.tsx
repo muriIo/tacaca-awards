@@ -24,7 +24,7 @@ const ERRORS: Record<SubmitError, { title: string; body: string }> = {
   },
   closed: {
     title: 'A votação já foi encerrada.',
-    body: 'As urnas fecharam em 20/12/2026 às 14h. Nos vemos na premiação!',
+    body: 'As urnas fecharam em 16/12/2026 às 20h. Nos vemos na premiação!',
   },
 };
 
