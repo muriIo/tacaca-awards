@@ -65,6 +65,13 @@ button:focus-visible {
 img {
   display: block;
   max-width: 100%;
+  /* Fotos não se arrastam nem abrem o menu de "salvar imagem" no toque
+     longo; o clique cai no botão em volta. */
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
 }
 
 h1,
