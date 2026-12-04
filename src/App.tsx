@@ -2,11 +2,13 @@ import { useCallback, useEffect, useLayoutEffect, useState } from 'react';
 import { SubmitFailure, submitBallot, type SubmitError } from './api';
 import { PEOPLE, QUESTIONS, photoOf, type Answers, type Person } from './data';
 import { clearAnswers, loadAnswers, saveAnswers } from './storage';
+import { loadSent } from './sent';
 import { isClosed } from './time';
 import { Done } from './components/Done';
 import { Home } from './components/Home';
 import { QuestionView } from './components/QuestionView';
 import { SendingOverlay } from './components/SendingOverlay';
+import { VoterPicker } from './components/VoterPicker';
 
 type View = { name: 'home' } | { name: 'question'; index: number } | { name: 'done'; variant: 'sent' | 'closed' };
 type Send = { status: 'idle' } | { status: 'sending' } | { status: 'error'; error: SubmitError };
@@ -28,6 +30,10 @@ export function App() {
   );
   const [answers, setAnswers] = useState<Answers>(loadAnswers);
   const [send, setSend] = useState<Send>({ status: 'idle' });
+  /** Tela "Quem está votando?" aberta. */
+  const [picking, setPicking] = useState(false);
+  /** Nome escolhido no último envio (para "Tentar de novo"). */
+  const [voter, setVoter] = useState<Person>();
 
   useEffect(() => saveAnswers(answers), [answers]);
 
@@ -35,6 +41,11 @@ export function App() {
   useLayoutEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
   }, [view]);
+
+  // Já pede quem votou, para a tela "Quem está votando?" abrir pronta.
+  useEffect(() => {
+    if (!isClosed(Date.now())) loadSent().catch(() => {});
+  }, []);
 
   // Pré-carrega as fotos assim que o navegador estiver livre.
   useEffect(() => {
@@ -74,7 +85,8 @@ export function App() {
     });
   }, []);
 
-  const submit = useCallback(async () => {
+  const submit = useCallback(async (who: Person) => {
+    setVoter(who);
     if (isClosed(Date.now())) {
       setSend({ status: 'error', error: 'closed' });
       return;
@@ -86,7 +98,7 @@ export function App() {
     setSend({ status: 'sending' });
     const started = performance.now();
     try {
-      await submitBallot(answers);
+      await submitBallot(answers, who);
       const wait = MIN_SEAL_MS - (performance.now() - started);
       if (wait > 0) await new Promise((r) => setTimeout(r, wait));
       clearAnswers();
@@ -97,6 +109,22 @@ export function App() {
       setSend({ status: 'error', error: e instanceof SubmitFailure ? e.kind : 'server' });
     }
   }, [answers]);
+
+  const openPicker = useCallback(() => {
+    if (isClosed(Date.now())) {
+      setSend({ status: 'error', error: 'closed' });
+      return;
+    }
+    setPicking(true);
+  }, []);
+  const cancelPicker = useCallback(() => setPicking(false), []);
+  const confirmPicker = useCallback(
+    (who: Person) => {
+      setPicking(false);
+      submit(who);
+    },
+    [submit],
+  );
 
   const closeOverlay = useCallback(() => {
     if (send.status === 'error' && send.error === 'closed') {
@@ -110,7 +138,7 @@ export function App() {
   return (
     <div className="app">
       {view.name === 'home' && (
-        <Home answers={answers} onOpen={(index) => setView({ name: 'question', index })} onSubmit={submit} />
+        <Home answers={answers} onOpen={(index) => setView({ name: 'question', index })} onSubmit={openPicker} />
       )}
       {view.name === 'question' && (
         <QuestionView
@@ -127,11 +155,12 @@ export function App() {
         />
       )}
       {view.name === 'done' && <Done variant={view.variant} />}
+      {picking && <VoterPicker onConfirm={confirmPicker} onCancel={cancelPicker} />}
       {send.status !== 'idle' && (
         <SendingOverlay
           status={send.status}
           error={send.status === 'error' ? send.error : undefined}
-          onRetry={submit}
+          onRetry={() => voter && submit(voter)}
           onClose={closeOverlay}
         />
       )}

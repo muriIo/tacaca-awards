@@ -22,6 +22,10 @@ const ERRORS: Record<SubmitError, { title: string; body: string }> = {
     title: 'A urna ainda não foi instalada.',
     body: 'O envio não está configurado neste site. Avise quem organizou a votação. Seus votos continuam salvos.',
   },
+  already: {
+    title: 'Esse nome já votou.',
+    body: 'Cada pessoa vota uma vez, e esse nome já está na lista de quem enviou. Se não foi você, fale com quem organizou.',
+  },
   closed: {
     title: 'A votação já foi encerrada.',
     body: 'As urnas fecharam em 16/12/2026 às 20h. Nos vemos na premiação!',
@@ -32,6 +36,8 @@ export function SendingOverlay({ status, error, onRetry, onClose }: Props) {
   const primary = useRef<HTMLButtonElement>(null);
   const isError = status === 'error';
   const info = error ? ERRORS[error] : undefined;
+  // Tentar de novo não adianta com urna fechada ou nome que já votou.
+  const retryable = error !== 'closed' && error !== 'already';
 
   useEffect(() => {
     if (isError) primary.current?.focus();
@@ -77,14 +83,14 @@ export function SendingOverlay({ status, error, onRetry, onClose }: Props) {
 
         {isError && (
           <div className="send-actions">
-            {error !== 'closed' && (
+            {retryable && (
               <button ref={primary} type="button" className="btn-gold" onClick={onRetry}>
                 <Retry />
                 <span>Tentar de novo</span>
               </button>
             )}
             <button
-              ref={error === 'closed' ? primary : undefined}
+              ref={retryable ? undefined : primary}
               type="button"
               className="btn-ghost"
               onClick={onClose}
