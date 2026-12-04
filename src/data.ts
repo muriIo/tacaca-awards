@@ -45,11 +45,22 @@ export interface Backstage {
   quip: string;
 }
 
+/** Easter egg: convidado especial que espia na categoria. Não é votável. */
+export interface Cameo {
+  name: string;
+  /** Foto inteira, para o cartão. */
+  photo: string;
+  /** Recorte do rosto, para a espiada. */
+  face: string;
+  text: string;
+}
+
 export interface Question {
   title: string;
   options: readonly Person[];
   /** Quantos quiser por categoria, no máximo um por pessoa. */
   backstage?: readonly Backstage[];
+  cameo?: Cameo;
 }
 
 export const QUESTIONS: readonly Question[] = [
@@ -164,6 +175,12 @@ export const QUESTIONS: readonly Question[] = [
       { person: 'Sara', quip: 'A Smirnoff dela deixou mais doida que o pessoal do brownie.' },
       { person: 'Thays', quip: 'Bartender oficial: quem prova o drink dela não volta sóbrio.' },
     ],
+    cameo: {
+      name: 'Jooj',
+      photo: '/people/jooj.webp',
+      face: '/people/jooj-face.webp',
+      text: 'Amigo do João, não faz parte do grupo, mas marcou seu espaço como o melhor cameo da temporada. Na despedida de solteiro, provou que merecia o convite.',
+    },
   },
   {
     title: 'Quem mais se atrasa pro rolê',

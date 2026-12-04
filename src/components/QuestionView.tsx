@@ -1,4 +1,5 @@
 import { QUESTIONS, photoOf, type Person } from '../data';
+import { Cameo } from './Cameo';
 import { ArrowLeft, ArrowRight, Check, Cross, Ornament } from './icons';
 
 interface Props {
@@ -87,6 +88,13 @@ export function QuestionView({ index, picked, hasNextUnanswered, onPick, onClear
           </>
         )}
       </div>
+
+      {q.cameo && (
+        <>
+          <div className="cameo-spacer" aria-hidden="true" />
+          <Cameo cameo={q.cameo} />
+        </>
+      )}
     </main>
   );
 }
