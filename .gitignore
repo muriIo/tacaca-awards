@@ -6,3 +6,8 @@ dist
 screenshots
 *.tsbuildinfo
 people-awards
+video/build
+video/out
+video/clips
+video/*.mp3
+video/*.m4a

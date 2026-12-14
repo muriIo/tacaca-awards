@@ -1,0 +1,27 @@
+{
+  "fps": 24,
+  "width": 1080,
+  "height": 1920,
+  "url": "https://tacaca-awards.cruz.dev.br/",
+  "beat": 0.3788,
+  "music": {
+    "file": "video/music.mp3",
+    "start": 0.13,
+    "end": 16.296,
+    "xfade": 0.02,
+    "volume": 0.45,
+    "fadeOut": 2.5,
+    "loop": { "start": 16.296, "len": 1.5152, "volume": 1.0, "rampFrom": 0.45, "ramp": 3.0304 }
+  },
+  "sfxVolumeUnderMusic": 0.35,
+  "segments": [
+    { "id": "s01", "clip": "video/clips/01.mp4", "in": 1.0, "dur": 8, "music": false, "sfx": 2.0 },
+    { "id": "s02", "clip": "video/clips/02.mp4", "in": 1.0, "dur": 4.35, "music": true, "sfx": 0.7 },
+    { "id": "s03", "clip": "video/clips/03.mp4", "in": 3.8, "dur": 4.195, "music": true },
+    { "id": "s04", "clip": "video/clips/04.mp4", "in": 1.0, "dur": 3.612, "music": true },
+    { "id": "s05", "clip": "video/clips/05.mp4", "in": 1.0, "dur": 4.009, "music": true },
+    { "id": "s06", "clip": "video/clips/06.mp4", "in": 3.4, "dur": 4.5455, "music": true },
+    { "id": "s07", "clip": null, "in": 0, "dur": 7.576, "music": true },
+    { "id": "s08", "clip": "video/clips/08.mp4", "in": 0, "dur": 8, "hold": 2.5, "music": true }
+  ]
+}
