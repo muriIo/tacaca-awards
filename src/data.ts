@@ -89,6 +89,7 @@ export const QUESTIONS: readonly Question[] = [
     backstage: [
       { person: 'Gabriel', quip: 'A família dele faz aniversário toda sexta-feira.' },
       { person: 'Wesley', quip: 'Na praia de maio, a Agiw não liberou: só chegou depois do expediente.' },
+      { person: 'Henrique', quip: 'Enrolou tanto pra aparecer em um rolê que pensamos que não gostava da gente.' },
     ],
   },
   {
