@@ -7,6 +7,12 @@ export const EVENT_MS = Date.UTC(2026, 11, 20, 17, 0, 0);
 /** Fechamento da votação: 16/12/2026 às 20h (Brasília) = 23h UTC. */
 export const DEADLINE_MS = Date.UTC(2026, 11, 16, 23, 0, 0);
 
+/**
+ * Votação encerrada antes do prazo: todo mundo já votou. Com `false`, o site
+ * mostra só a sala de espera da premiação; `true` traz a votação de volta.
+ */
+export const VOTING_OPEN: boolean = false;
+
 export const isClosed = (nowMs: number) => nowMs >= DEADLINE_MS;
 
 export interface CountdownParts {

@@ -39,6 +39,9 @@ const slug = (name: string) =>
 
 export const photoOf = (name: Person) => `/people/${slug(name)}.webp`;
 
+/** Recorte quadrado do rosto, para avatares pequenos. */
+export const faceOf = (name: Person) => `/people/faces/${slug(name)}.webp`;
+
 /** "Bastidores": uma curiosidade/piada sobre um indicado daquela categoria. */
 export interface Backstage {
   person: Person;

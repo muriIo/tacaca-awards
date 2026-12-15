@@ -30,7 +30,7 @@ p{margin:0;font:italic 500 38px 'Cormorant Garamond';color:#D8C79A}
 <div class="e">Cerimônia de premiação · 2026</div>
 <h1>Tacacá <em>Awards</em></h1>
 <div class="o"><span></span><i></i><span></span></div>
-<p>Vote nas categorias de 2026</p>
+<p>Os envelopes abrem em 20/12, às 14h</p>
 </body></html>`;
 
 const icon = `<!doctype html><html><head><style>html,body{margin:0;width:180px;height:180px;background:#0C0B09}
